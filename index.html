@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9-sinf darsliklari</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Lora:wght@500;700&display=swap">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f3f8fb;--card:#fff;--ink:#14263a;--mut:#58708a;--line:#d9e6ee;--teal:#0e9aa7;--navy:#12356b;--gold:#f2b632;--ok:#1fae63;--okbg:#dff6e9;--bad:#e5484d;--badbg:#fde4e4;
+--o0:#2f6df6;--o1:#f08a1c;--o2:#8e4de0;--o3:#e0488f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a2a;--card:#14263a;--ink:#eaf2f8;--mut:#9bb2c7;--line:#26405a;--okbg:#12402b;--badbg:#4a1c20;--navy:#7fb2ff}}
+:root[data-theme="dark"]{--bg:#0d1a2a;--card:#14263a;--ink:#eaf2f8;--mut:#9bb2c7;--line:#26405a;--okbg:#12402b;--badbg:#4a1c20;--navy:#7fb2ff}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,sans-serif;line-height:1.55;min-height:100vh}
+.hero{background:linear-gradient(135deg,#0b2a5b,#0e7f93);color:#fff;padding:34px 20px 70px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.13;background:repeating-conic-gradient(from 0deg at 50% 50%,#fff 0 10deg,transparent 10deg 20deg);transform:scale(2.2) translate(30%,-10%)}
+.wrap{max-width:820px;margin:0 auto;position:relative}
+.hero h1{font-family:Lora,Georgia,serif;font-size:clamp(30px,6vw,48px);margin:6px 0 6px;line-height:1.1}
+.hero p{margin:0;opacity:.9;max-width:520px}
+.tabs{display:flex;gap:8px;margin:-34px auto 18px;max-width:820px;padding:0 16px;position:relative}
+.tab{flex:1;border:0;border-radius:14px;padding:13px 8px;font:700 15px Rubik,sans-serif;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .15s}
+.tab[aria-selected=true]{background:var(--gold);color:#3a2800;box-shadow:0 3px 0 #c8920f}
+.tab:active{transform:translateY(2px)}
+main{max-width:820px;margin:0 auto;padding:0 16px 50px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+h2{font-family:Lora,serif;font-size:24px;margin:0 0 10px;color:var(--navy)}
+h3{margin:0 0 6px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fact{border-radius:14px;padding:14px;color:#fff}
+.fact b{display:block;font-size:12px;opacity:.85;font-weight:500}
+.fact span{font-size:18px;font-weight:700}
+.f0{background:var(--o0)}.f1{background:var(--o1)}.f2{background:var(--o2)}.f3{background:var(--o3)}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.disc{border-left:6px solid var(--teal);cursor:pointer}
+.disc .q{font-weight:500}
+.disc .hint{display:none;color:var(--mut);margin-top:8px;font-size:15px}
+.disc.open .hint{display:block}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .35s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;font-weight:500}
+.qt{font-size:20px;font-weight:700;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:14px;padding:14px 16px;font:500 17px Rubik,sans-serif;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .12s,filter .2s}
+.opt:hover:not(:disabled){filter:brightness(1.08)}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:800}
+.opt:nth-child(1){background:var(--o0)}.opt:nth-child(2){background:var(--o1)}.opt:nth-child(3){background:var(--o2)}.opt:nth-child(4){background:var(--o3)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok)!important;animation:pop .35s}
+.opt.no{background:var(--bad)!important;animation:shake .35s}
+.opt.dim{filter:grayscale(.8) opacity(.45)}
+.opt .mark{margin-left:auto;font-size:22px}
+.fb{display:none;margin-top:14px;border-radius:14px;padding:13px 15px;font-weight:500}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.no{display:block;background:var(--badbg);color:var(--bad)}
+.fb small{display:block;color:var(--ink);font-weight:400;margin-top:3px}
+.btn{border:0;border-radius:14px;padding:13px 22px;font:700 16px Rubik,sans-serif;background:var(--navy);color:#fff;cursor:pointer;margin-top:14px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+:root[data-theme="dark"] .btn{color:#0d1a2a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0d1a2a}}
+.btn:disabled{opacity:.35;cursor:default}
+.res{text-align:center}
+.score{font-family:Lora,serif;font-size:64px;font-weight:700;color:var(--teal);line-height:1}
+.wrongs{text-align:left;margin-top:14px}
+.wrongs div{background:var(--badbg);border-radius:12px;padding:10px 13px;margin:8px 0;font-size:15px}
+.wrongs b{color:var(--ok)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.sub{border:0;border-radius:20px;padding:26px 22px;color:#fff;font:800 26px Rubik,sans-serif;text-align:left;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.sub small{display:block;font:400 14px Rubik,sans-serif;opacity:.9;margin-top:4px}
+.tp{display:block;width:100%;border:0;border-radius:16px;padding:18px;margin:10px 0;color:#fff;font:700 18px Rubik,sans-serif;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.tabs{display:none}
+</style></head><body>
+<header class="hero"><div class="wrap"><div>9-sinf · Ona tili va adabiyot</div><h1 id="h1"></h1><p id="hp"></p></div></header>
+<div class="tabs" id="tabs" role="tablist"></div>
+<main id="app"></main>
+<script>var $=function(s){return document.querySelector(s)},P=new URLSearchParams(location.search);
+var SUB={adabiyot:["Adabiyot","9-sinf adabiyot darsligi","var(--o0)"],onatili:["Ona tili","9-sinf ona tili darsligi","var(--o2)"]};
+var tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
+function J(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function hero(a,b){$("#h1").textContent=a;$("#hp").textContent=b}
+function nav(q){history.replaceState(null,"",q?"?"+q:location.pathname)}
+function home(){
+nav("");$("#tabs").style.display="none";hero("Ulug‘bek va 9-sinf darsliklari","Darslikni tanlang, so‘ng mavzuni oching.");
+$("#app").innerHTML='<div class="subs">'+Object.keys(SUB).map(function(k){return '<button class="sub" data-s="'+k+'" style="background:'+SUB[k][2]+'">'+SUB[k][0]+'<small>'+SUB[k][1]+'</small></button>'}).join("")+'</div>';
+document.querySelectorAll(".sub").forEach(function(b){b.onclick=function(){list(b.dataset.s)}})}
+function list(s){
+nav("s="+s);$("#tabs").style.display="none";hero(SUB[s][0],"Mavzuni tanlang.");
+J("topics.json").then(function(ix){var L=ix[s]||[];
+$("#app").innerHTML='<button class="btn" id="bk">← Darsliklar</button><div style="margin-top:10px">'+(L.length?L.map(function(t,n){return '<button class="tp" data-t="'+t.id+'" style="background:var(--o'+(n%4)+')">'+t.title+'</button>'}).join(""):'<div class="card">Bu bo‘limga mavzular tez orada qo‘shiladi.</div>')+'</div>';
+$("#bk").onclick=home;document.querySelectorAll(".tp").forEach(function(b){b.onclick=function(){topic(s,b.dataset.t)}})})}
+function topic(s,t){
+nav("s="+s+"&t="+t);
+J(s+"-"+t+".json").then(function(d){
+hero(d.title,d.subtitle);var tb=$("#tabs");tb.style.display="flex";
+tb.innerHTML='<button class="tab" aria-selected="true" data-p="info">📖 Mavzu</button><button class="tab" aria-selected="false" data-p="disc">💬 Muhokama</button><button class="tab" aria-selected="false" data-p="quiz">🎯 Test</button>';
+var info='<div class="card"><h2>'+d.sections[0].h+'</h2><p>'+d.sections[0].p+'</p></div><div class="card"><h2>Bir qarashda</h2><div class="grid">'+d.facts.map(function(f,n){return '<div class="fact f'+(n%4)+'"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>'}).join("")+'</div></div>'+
+d.sections.slice(1).map(function(x){return '<div class="card"><h2>'+x.h+'</h2>'+(x.p?'<p>'+x.p+'</p>':'')+(x.ul?'<ul>'+x.ul.map(function(i){return '<li>'+i+'</li>'}).join("")+'</ul>':'')+'</div>'}).join("");
+var disc='<div class="card"><h2>Muhokama savollari</h2><p style="color:var(--mut);margin:0">Savolni bosing — yo‘nalish chiqadi.</p></div>'+d.disc.map(function(x,i){return '<div class="card disc" tabindex="0" role="button"><div class="q">'+(i+1)+'. '+x[0]+'</div><div class="hint">💡 '+x[1]+'</div></div>'}).join("");
+$("#app").innerHTML='<button class="btn" id="bk" style="margin:0 0 12px">← Mavzular</button><section id="info" class="panel on">'+info+'</section><section id="disc" class="panel">'+disc+'</section><section id="quiz" class="panel"><div class="card" id="qbox"></div></section>';
+$("#bk").onclick=function(){list(s)};
+document.querySelectorAll(".tab").forEach(function(x){x.onclick=function(){document.querySelectorAll(".tab").forEach(function(y){y.setAttribute("aria-selected",y===x)});document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===x.dataset.p)});window.scrollTo(0,0)}});
+document.querySelectorAll(".disc").forEach(function(c){var f=function(){c.classList.toggle("open")};c.onclick=f;c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
+quiz(d.quiz)}).catch(function(){$("#app").innerHTML='<div class="card">Mavzu yuklanmadi. Orqaga qaytib, qayta urinib ko‘ring.</div>'})}
+function quiz(Q){var i=0,sc=0,wr=[],done=false,L=["A","B","C","D"];
+function show(){var q=Q[i];done=false;
+$("#qbox").innerHTML='<div class="meta"><span>Savol '+(i+1)+' / '+Q.length+'</span><span>Ball: '+sc+'</span></div><div class="bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="qt">'+q[0]+'</div><div class="opts">'+q[1].map(function(o,k){return '<button class="opt" data-k="'+k+'"><span class="k">'+L[k]+'</span>'+o+'<span class="mark"></span></button>'}).join("")+'</div><div class="fb" id="fb"></div><button class="btn" id="nx" disabled>'+(i===Q.length-1?"Natijani ko‘rish":"Keyingi savol")+'</button>';
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
+$("#nx").onclick=function(){i++;i<Q.length?show():fin()}}
+function pick(k){if(done)return;done=true;var q=Q[i],ok=k===q[2];
+document.querySelectorAll(".opt").forEach(function(b,n){b.disabled=true;if(n===q[2]){b.classList.add("ok");b.querySelector(".mark").textContent="✓"}else if(n===k){b.classList.add("no");b.querySelector(".mark").textContent="✗"}else b.classList.add("dim")});
+if(ok)sc++;else wr.push(i);
+if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.notificationOccurred(ok?"success":"error")}catch(e){}}
+var f=$("#fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=(ok?"✅ To‘g‘ri!":"❌ Noto‘g‘ri. To‘g‘ri javob: "+q[1][q[2]])+"<small>"+q[3]+"</small>";$("#nx").disabled=false}
+function fin(){var p=Math.round(sc/Q.length*100),m=p>=87?"Ajoyib! Mavzuni mukammal o‘zlashtirgansiz 🏆":p>=60?"Yaxshi natija! Xatolaringiz ustida ishlang 👍":"Mavzuni yana bir bor o‘qib chiqing 📖";
+$("#qbox").innerHTML='<div class="res"><div class="score">'+sc+' / '+Q.length+'</div><h3 style="margin-top:8px">'+p+'% — '+m+'</h3><div class="bar"><i style="width:'+p+'%"></i></div>'+(wr.length?'<div class="wrongs"><h3>Xato qilingan savollar</h3>'+wr.map(function(n){return '<div>'+(n+1)+'. '+Q[n][0]+'<br>To‘g‘ri javob: <b>'+Q[n][1][Q[n][2]]+'</b></div>'}).join("")+'</div>':'<p>Birorta xato yo‘q!</p>')+'<button class="btn" id="rs">Testni qaytadan boshlash</button></div>';
+$("#rs").onclick=function(){i=0;sc=0;wr=[];show()}}
+show()}
+var S=P.get("s"),T=P.get("t");if(S&&T)topic(S,T);else if(S&&SUB[S])list(S);else home();
+</script></body></html>
