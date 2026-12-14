@@ -31,9 +31,15 @@ def home_kb():
 def list_kb(s, page):
     items = topics().get(s, [])
     chunk = items[page * PAGE:(page + 1) * PAGE]
-    rows = [[InlineKeyboardButton(
-        text=f"{COLORS[(page * PAGE + n) % 4]} {t['title']}",
-        web_app=WebAppInfo(url=f"{URL}/?s={s}&t={t['id']}"))] for n, t in enumerate(chunk)]
+    rows = []
+    for n, t in enumerate(chunk):
+        if t.get("ready") is False:
+            btn = InlineKeyboardButton(text=f"⏳ {t['title']}", callback_data="soon")
+        else:
+            btn = InlineKeyboardButton(
+                text=f"{COLORS[(page * PAGE + n) % 4]} {t['title']}",
+                web_app=WebAppInfo(url=f"{URL}/?s={s}&t={t['id']}"))
+        rows.append([btn])
     nav = [InlineKeyboardButton(text="⬅️ Orqaga", callback_data=f"p:{s}:{page - 1}" if page else "home")]
     if (page + 1) * PAGE < len(items):
         nav.append(InlineKeyboardButton(text="Keyingi ➡️", callback_data=f"p:{s}:{page + 1}"))
@@ -61,6 +67,11 @@ async def subject(c: CallbackQuery):
 async def paging(c: CallbackQuery):
     _, s, p = c.data.split(":")
     await show(c, s, int(p))
+
+
+@dp.callback_query(F.data == "soon")
+async def soon(c: CallbackQuery):
+    await c.answer("Bu mavzu tez orada qo‘shiladi.", show_alert=True)
 
 
 async def show(c, s, page):

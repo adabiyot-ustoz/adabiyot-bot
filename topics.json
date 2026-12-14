@@ -1,8 +1,151 @@
 {
  "adabiyot": [
   {
+   "id": "kirish",
+   "title": "Kirish",
+   "section": "Milliy xotira va inson qismati",
+   "ready": false
+  },
+  {
+   "id": "alpomish",
+   "title": "“Alpomish” dostoni",
+   "section": "Milliy xotira va inson qismati"
+  },
+  {
+   "id": "usmonazim",
+   "title": "Usmon Azim",
+   "section": "Milliy xotira va inson qismati"
+  },
+  {
+   "id": "sheriynutq",
+   "title": "She’riy nutq va uning vositalari",
+   "section": "Milliy xotira va inson qismati",
+   "ready": false
+  },
+  {
+   "id": "asqadmuxtor",
+   "title": "Asqad Muxtor — «Chinor» romanidan parcha",
+   "section": "Milliy xotira va inson qismati",
+   "ready": false
+  },
+  {
+   "id": "laboratoriya1",
+   "title": "Adabiy laboratoriya (1-bo‘lim)",
+   "section": "Milliy xotira va inson qismati",
+   "ready": false
+  },
+  {
+   "id": "oybek",
+   "title": "Oybek",
+   "section": "Tarix va zamon chorrahasida",
+   "ready": false
+  },
+  {
    "id": "ulugbek",
-   "title": "Ulug‘bek xazinasi"
+   "title": "Odil Yoqubov — «Ulug‘bek xazinasi»",
+   "section": "Tarix va zamon chorrahasida"
+  },
+  {
+   "id": "beshganj",
+   "title": "«Besh ganj», «Egiz el» she’rlari",
+   "section": "Yelkadosh tog‘lar",
+   "ready": false
+  },
+  {
+   "id": "qirgiz",
+   "title": "Qirg‘iz adabiyotidan namuna",
+   "section": "Yelkadosh tog‘lar",
+   "ready": false
+  },
+  {
+   "id": "qozoq",
+   "title": "Qozoq adabiyotidan namuna",
+   "section": "Yelkadosh tog‘lar",
+   "ready": false
+  },
+  {
+   "id": "turkman",
+   "title": "Turkman adabiyotidan namuna",
+   "section": "Yelkadosh tog‘lar",
+   "ready": false
+  },
+  {
+   "id": "tojik",
+   "title": "Tojik adabiyotidan namuna",
+   "section": "Yelkadosh tog‘lar",
+   "ready": false
+  },
+  {
+   "id": "qoraqalpoq",
+   "title": "Qoraqalpoq adabiyotidan namuna",
+   "section": "Yelkadosh tog‘lar",
+   "ready": false
+  },
+  {
+   "id": "navoiy",
+   "title": "Alisher Navoiy — xamsanavislik an’anasi",
+   "section": "Komillik kaliti: ruh, uyg‘onish va sinov",
+   "ready": false
+  },
+  {
+   "id": "farhod",
+   "title": "«Farhod va Shirin» dostoni",
+   "section": "Komillik kaliti: ruh, uyg‘onish va sinov",
+   "ready": false
+  },
+  {
+   "id": "tasavvuf",
+   "title": "Dostondagi tasavvufiy timsollar",
+   "section": "Komillik kaliti: ruh, uyg‘onish va sinov",
+   "ready": false
+  },
+  {
+   "id": "bobur",
+   "title": "Zahiriddin Muhammad Bobur",
+   "section": "Komillik kaliti: ruh, uyg‘onish va sinov",
+   "ready": false
+  },
+  {
+   "id": "jeklondon",
+   "title": "Jek London — «Hayotga muhabbat»",
+   "section": "Komillik kaliti: ruh, uyg‘onish va sinov",
+   "ready": false
+  },
+  {
+   "id": "laboratoriya2",
+   "title": "Adabiy laboratoriya (4-bo‘lim)",
+   "section": "Komillik kaliti: ruh, uyg‘onish va sinov",
+   "ready": false
+  },
+  {
+   "id": "cholpon",
+   "title": "Abdulhamid Cho‘lpon",
+   "section": "Komillik kaliti: ruh, uyg‘onish va sinov",
+   "ready": false
+  },
+  {
+   "id": "shavkatrahmon",
+   "title": "Shavkat Rahmon",
+   "section": "Ruhiyat manzaralari va parvoz zavqi",
+   "ready": false
+  },
+  {
+   "id": "richardbax",
+   "title": "Richard Bax — «Oqchorloq Jonatan Livingston»",
+   "section": "Ruhiyat manzaralari va parvoz zavqi",
+   "ready": false
+  },
+  {
+   "id": "halima",
+   "title": "Halima Xudoyberdiyeva",
+   "section": "Ruhiyat manzaralari va parvoz zavqi",
+   "ready": false
+  },
+  {
+   "id": "sharof",
+   "title": "Sharof Boshbekov — «Temir xotin»",
+   "section": "Ruhiyat manzaralari va parvoz zavqi",
+   "ready": false
   }
  ],
  "onatili": []

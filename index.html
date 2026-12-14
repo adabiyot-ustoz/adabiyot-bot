@@ -85,13 +85,13 @@ function J(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}
 function hero(a,b){$("#h1").textContent=a;$("#hp").textContent=b}
 function nav(q){history.replaceState(null,"",q?"?"+q:location.pathname)}
 function home(){
-nav("");$("#tabs").style.display="none";hero("Ulug‘bek va 9-sinf darsliklari","Darslikni tanlang, so‘ng mavzuni oching.");
+nav("");$("#tabs").style.display="none";hero("9-sinf darsliklari","Darslikni tanlang, so‘ng mavzuni oching.");
 $("#app").innerHTML='<div class="subs">'+Object.keys(SUB).map(function(k){return '<button class="sub" data-s="'+k+'" style="background:'+SUB[k][2]+'">'+SUB[k][0]+'<small>'+SUB[k][1]+'</small></button>'}).join("")+'</div>';
 document.querySelectorAll(".sub").forEach(function(b){b.onclick=function(){list(b.dataset.s)}})}
 function list(s){
 nav("s="+s);$("#tabs").style.display="none";hero(SUB[s][0],"Mavzuni tanlang.");
 J("topics.json").then(function(ix){var L=ix[s]||[];
-$("#app").innerHTML='<button class="btn" id="bk">← Darsliklar</button><div style="margin-top:10px">'+(L.length?L.map(function(t,n){return '<button class="tp" data-t="'+t.id+'" style="background:var(--o'+(n%4)+')">'+t.title+'</button>'}).join(""):'<div class="card">Bu bo‘limga mavzular tez orada qo‘shiladi.</div>')+'</div>';
+$("#app").innerHTML='<button class="btn" id="bk">← Darsliklar</button><div style="margin-top:10px">'+(L.length?(function(){var last="";return L.map(function(t,n){var hd="";if(t.section&&t.section!==last){last=t.section;hd='<h2 style="margin:18px 0 4px;font-size:18px">'+t.section+'</h2>'}return hd+(t.ready===false?'<button class="tp" disabled style="background:var(--line);color:var(--mut);box-shadow:none;cursor:default">⏳ '+t.title+'<small style="display:block;font-weight:400">tez orada</small></button>':'<button class="tp" data-t="'+t.id+'" style="background:var(--o'+(n%4)+')">'+t.title+'</button>')}).join("")})():'<div class="card">Bu bo‘limga mavzular tez orada qo‘shiladi.</div>')+'</div>';
 $("#bk").onclick=home;document.querySelectorAll(".tp").forEach(function(b){b.onclick=function(){topic(s,b.dataset.t)}})})}
 function topic(s,t){
 nav("s="+s+"&t="+t);
